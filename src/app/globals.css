@@ -1,26 +1,132 @@
 @import "tailwindcss";
-
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
 @theme inline {
+  /* Colors */
+  --color-warm-white: #FDFBF7;
+  --color-ivory: #F2EFE9;
+  --color-cream: #EAE5D9;
+  --color-navy: #0F172A;
+  --color-dental-blue: #0055D4;
+  --color-sky-blue: #E0F2FE;
+  --color-muted-gray: #64748B;
+
+  /* Shadcn Map */
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-inter);
+  --font-heading: var(--font-playfair);
+  
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+
+  /* Radius */
+  --radius: 1rem;
+  --radius-sm: calc(var(--radius) * 0.5);
+  --radius-md: calc(var(--radius) * 0.75);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.5);
+  --radius-2xl: calc(var(--radius) * 2);
+
+  /* Shadows */
+  --shadow-soft: 0 10px 40px -10px rgba(0, 0, 0, 0.05);
+  --shadow-glass: 0 8px 32px 0 rgba(31, 38, 135, 0.07);
+
+  /* Transitions */
+  --transition-premium: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+:root {
+  /* Warm White */
+  --background: #FDFBF7;
+  /* Navy */
+  --foreground: #0F172A;
+  
+  /* Warm White */
+  --card: #FDFBF7;
+  /* Navy */
+  --card-foreground: #0F172A;
+  
+  /* Warm White */
+  --popover: #FDFBF7;
+  /* Navy */
+  --popover-foreground: #0F172A;
+  
+  /* Dental Blue */
+  --primary: #0055D4;
+  /* Warm White */
+  --primary-foreground: #FDFBF7;
+  
+  /* Sky Blue */
+  --secondary: #E0F2FE;
+  /* Navy */
+  --secondary-foreground: #0F172A;
+  
+  /* Ivory */
+  --muted: #F2EFE9;
+  /* Muted Gray */
+  --muted-foreground: #64748B;
+  
+  /* Ivory */
+  --accent: #F2EFE9;
+  /* Navy */
+  --accent-foreground: #0F172A;
+  
+  --destructive: #ef4444;
+  --destructive-foreground: #f8fafc;
+  
+  /* Cream */
+  --border: #EAE5D9;
+  /* Cream */
+  --input: #EAE5D9;
+  /* Dental Blue */
+  --ring: #0055D4;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading tracking-tight;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Glassmorphism utility */
+@layer utilities {
+  .glass {
+    @apply bg-white/70 backdrop-blur-md border border-white/20 shadow-glass;
+  }
+  .transition-premium {
+    @apply transition-all duration-300 ease-[cubic-bezier(0.4,0,0.2,1)];
+  }
+  .animate-ripple {
+    animation: ripple 0.6s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  }
+}
+
+@keyframes ripple {
+  to {
+    transform: scale(4);
+    opacity: 0;
+  }
 }
